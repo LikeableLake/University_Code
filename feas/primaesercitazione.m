@@ -139,7 +139,10 @@ freq = linspace(f1, f2, numfreq);
 
 d=dipole(Width=lambda/100, Length=lambda/2);
 
+
 meshconfig(d,'manual');
+
+figure(6)
 mesh(d, MaxEdgeLength=lambda/40)
 
 Z =impedance(d, freq);
@@ -156,6 +159,8 @@ plot(freq/1e6, real(Z), 'c-', freq/1e6, imag(Z), '-s');
 Z0=50; %può anche essere 75, è l'impedenza caratteristica della struttura guidante
 Z0=75;
 returnLoss = 20*log10(abs((Z-Z0)./(Z+Z0)));
+
+figure(7)
 
 plot(freq/1e6, returnLoss, 'c-', freq/1e6, -10, '-s');
 
